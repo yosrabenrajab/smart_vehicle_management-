@@ -15,7 +15,14 @@ class Reservation extends Model
         'date_debut',
         'date_fin',
         'mission',
-        'status'
+        'destination',
+        'status',
+        'start_lat',
+        'start_lng',
+        'end_lat',
+        'end_lng',
+        'estimated_distance',
+        'estimated_duration',
     ];
 
     protected $casts = [
