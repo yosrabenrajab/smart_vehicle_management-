@@ -9,6 +9,28 @@ use Illuminate\Support\Facades\Hash;
 class EmployeeController extends Controller
 {
     /**
+     * Employee login
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $employee = Employee::where('email', $request->email)->first();
+
+        if (!$employee || !Hash::check($request->password, $employee->password)) {
+            return response()->json(['message' => 'Email ou mot de passe incorrect'], 401);
+        }
+
+        return response()->json($employee, 200);
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response

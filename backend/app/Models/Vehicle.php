@@ -15,7 +15,10 @@ class Vehicle extends Model
         'annee',
         'statut',
         'latitude',
-        'longitude'
+        'longitude',
+        'km',
+        'last_maintenance_km',
+        'next_maintenance_km'
     ];
 
     /**
@@ -26,5 +29,16 @@ class Vehicle extends Model
     protected $casts = [
         'latitude' => 'decimal:7',
         'longitude' => 'decimal:7',
+        'km' => 'integer',
+        'last_maintenance_km' => 'integer',
+        'next_maintenance_km' => 'integer',
     ];
+
+    /**
+     * Get the maintenances for this vehicle
+     */
+    public function maintenances()
+    {
+        return $this->hasMany(Maintenance::class);
+    }
 }
